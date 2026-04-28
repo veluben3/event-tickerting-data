@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Brand — Logos</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:22px; background:#fff; font-family:var(--font-sans); }
+  .row { display:grid; grid-template-columns: 140px 1fr 180px; gap:14px; align-items:stretch; }
+  .cell { border:1px solid var(--border-1); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; padding:18px; }
+  .dark { background:var(--bg-inverse); border-color:var(--slate-800); }
+  .invert img { filter:brightness(0) invert(1); }
+  .lbl { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-3); margin:0 0 10px; }
+</style></head>
+<body>
+  <div class="lbl">Logos · light, inverse, compact mark</div>
+  <div class="row">
+    <div class="cell"><img src="../assets/logo-mark.svg" width="56" height="56" alt="EventHub mark"></div>
+    <div class="cell"><img src="../assets/logo-wordmark.svg" height="44" alt="EventHub wordmark"></div>
+    <div class="cell dark invert"><img src="../assets/logo-wordmark.svg" height="36" alt="EventHub wordmark inverse"></div>
+  </div>
+</body></html>

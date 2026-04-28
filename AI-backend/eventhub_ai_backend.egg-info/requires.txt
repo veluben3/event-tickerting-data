@@ -1,0 +1,12 @@
+fastapi<1.0.0,>=0.115.0
+uvicorn[standard]<1.0.0,>=0.30.0
+httpx<1.0.0,>=0.27.0
+pydantic-settings<3.0.0,>=2.4.0
+qdrant-client<2.0.0,>=1.13.0
+openai<2.0.0,>=1.40.0
+google-genai<2.0.0,>=1.0.0
+sentence-transformers<5.0.0,>=3.0.0
+rank-bm25>=0.2.2
+diffusers>=0.30.0
+accelerate>=0.30.0
+Pillow>=10.0.0

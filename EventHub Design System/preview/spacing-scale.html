@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Spacing — Scale</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:#fff; }
+  .row { display:flex; flex-direction:column; gap:10px; }
+  .item { display:flex; align-items:center; gap:14px; font-family:var(--font-mono); font-size:11px; color:var(--fg-2); }
+  .bar { height:16px; background:var(--blue-600); border-radius:2px; }
+  .name { width:90px; font-weight:600; color:var(--fg-1); }
+  .px { color:var(--fg-3); }
+  .lbl { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-3); margin:0 0 12px; }
+</style></head>
+<body>
+  <div class="lbl">Spacing · 4px base grid</div>
+  <div class="row">
+    <div class="item"><span class="name">--space-1</span><span class="bar" style="width:2px"></span><span class="px">2px</span></div>
+    <div class="item"><span class="name">--space-2</span><span class="bar" style="width:4px"></span><span class="px">4px</span></div>
+    <div class="item"><span class="name">--space-3</span><span class="bar" style="width:8px"></span><span class="px">8px</span></div>
+    <div class="item"><span class="name">--space-4</span><span class="bar" style="width:12px"></span><span class="px">12px</span></div>
+    <div class="item"><span class="name">--space-5</span><span class="bar" style="width:16px"></span><span class="px">16px</span></div>
+    <div class="item"><span class="name">--space-6</span><span class="bar" style="width:20px"></span><span class="px">20px</span></div>
+    <div class="item"><span class="name">--space-7</span><span class="bar" style="width:24px"></span><span class="px">24px</span></div>
+    <div class="item"><span class="name">--space-8</span><span class="bar" style="width:32px"></span><span class="px">32px</span></div>
+    <div class="item"><span class="name">--space-9</span><span class="bar" style="width:40px"></span><span class="px">40px</span></div>
+    <div class="item"><span class="name">--space-10</span><span class="bar" style="width:48px"></span><span class="px">48px</span></div>
+    <div class="item"><span class="name">--space-11</span><span class="bar" style="width:64px"></span><span class="px">64px</span></div>
+    <div class="item"><span class="name">--space-12</span><span class="bar" style="width:80px"></span><span class="px">80px</span></div>
+  </div>
+</body></html>

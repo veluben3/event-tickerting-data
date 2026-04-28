@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Components — Inputs</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:22px; background:#fff; font-family:var(--font-sans); }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px 24px; max-width:640px; }
+  .field { display:flex; flex-direction:column; gap:6px; }
+  label { font-size:12px; font-weight:500; color:var(--fg-1); }
+  input, select { height:36px; padding:0 10px; font:inherit; font-size:13px; border:1px solid var(--border-2); border-radius:var(--radius-md); color:var(--fg-1); background:#fff; outline:none; transition:border-color 120ms, box-shadow 120ms; }
+  input::placeholder { color:var(--fg-4); }
+  input:focus, select:focus { border-color:var(--blue-500); box-shadow:var(--shadow-focus); }
+  .err input { border-color:var(--red-500); }
+  .err .msg { color:var(--red-600); font-size:11px; }
+  .hint { color:var(--fg-3); font-size:11px; }
+  .lbl { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-3); margin:0 0 10px; grid-column:1/-1; }
+</style></head>
+<body>
+  <div class="grid">
+    <div class="lbl">Form fields</div>
+    <div class="field"><label>Email</label><input type="email" placeholder="you@company.com"><span class="hint">Used for e-ticket delivery.</span></div>
+    <div class="field"><label>Password</label><input type="password" value="••••••••"></div>
+    <div class="field"><label>City</label><select><option>All cities</option><option>Mumbai</option><option>Bengaluru</option></select></div>
+    <div class="field err"><label>Event title</label><input type="text" value=""><span class="msg">Title is required.</span></div>
+    <div class="field"><label>Focused</label><input type="text" value="KKR vs RCB" style="border-color:var(--blue-500);box-shadow:var(--shadow-focus)"></div>
+    <div class="field"><label>Disabled</label><input type="text" value="Read-only" disabled style="background:var(--bg-sunken);color:var(--fg-3);cursor:not-allowed"></div>
+  </div>
+</body></html>

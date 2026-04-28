@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Components — Table</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:18px; background:var(--bg-app); font-family:var(--font-sans); }
+  .wrap { background:#fff; border:1px solid var(--border-1); border-radius:var(--radius-md); overflow:hidden; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  thead th { text-align:left; background:var(--bg-subtle); color:var(--fg-3); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:10px 14px; border-bottom:1px solid var(--border-1); }
+  tbody td { padding:11px 14px; border-bottom:1px solid var(--border-1); color:var(--fg-2); }
+  tbody tr:last-child td { border-bottom:none; }
+  tbody tr.sel { background:var(--primary-tint); }
+  tbody tr:hover:not(.sel) { background:var(--bg-sunken); }
+  .mono { font-family:var(--font-mono); color:var(--fg-1); }
+  .num { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; color:var(--fg-1); }
+  .title { color:var(--fg-1); font-weight:500; }
+  .pill { display:inline-flex; align-items:center; gap:5px; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600; border:1px solid; line-height:18px; }
+  .p-paid { background:var(--status-success-bg); color:var(--status-success-fg); border-color:var(--status-success-bd); }
+  .p-pend { background:var(--status-warning-bg); color:var(--status-warning-fg); border-color:var(--status-warning-bd); }
+  .p-fail { background:var(--status-danger-bg); color:var(--status-danger-fg); border-color:var(--status-danger-bd); }
+</style></head>
+<body>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Order</th><th>Event</th><th style="text-align:right">Qty</th><th style="text-align:right">Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">EH-7F2A91</td><td class="title">KKR vs RCB — Opening</td><td class="num">2</td><td class="num">₹ 4,800</td><td><span class="pill p-paid">Paid</span></td></tr>
+        <tr class="sel"><td class="mono">EH-7F2A8E</td><td class="title">Fireside · Startup India</td><td class="num">1</td><td class="num">₹ 1,250</td><td><span class="pill p-pend">Pending</span></td></tr>
+        <tr><td class="mono">EH-7F2A82</td><td class="title">Coldplay — Mumbai N2</td><td class="num">4</td><td class="num">₹ 38,000</td><td><span class="pill p-paid">Paid</span></td></tr>
+        <tr><td class="mono">EH-7F2A77</td><td class="title">Kunal Kamra · Live</td><td class="num">2</td><td class="num">₹ 1,800</td><td><span class="pill p-fail">Failed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</body></html>

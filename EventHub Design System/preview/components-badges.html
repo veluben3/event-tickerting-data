@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Components — Badges</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:#fff; font-family:var(--font-sans); }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .pill { display:inline-flex; align-items:center; gap:6px; padding:2px 10px; border-radius:999px; font-size:11px; font-weight:600; border:1px solid; line-height:20px; }
+  .dot { width:6px; height:6px; border-radius:50%; }
+  .s-paid { background:var(--status-success-bg); color:var(--status-success-fg); border-color:var(--status-success-bd); }
+  .s-pend { background:var(--status-warning-bg); color:var(--status-warning-fg); border-color:var(--status-warning-bd); }
+  .s-fail { background:var(--status-danger-bg); color:var(--status-danger-fg); border-color:var(--status-danger-bd); }
+  .s-refu { background:var(--status-info-bg); color:var(--status-info-fg); border-color:var(--status-info-bd); }
+  .s-cncl { background:var(--status-neutral-bg); color:var(--status-neutral-fg); border-color:var(--status-neutral-bd); }
+  .s-pub  { background:var(--primary-tint); color:var(--blue-700); border-color:var(--blue-100); }
+  .lbl { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-3); margin:0 0 10px; }
+</style></head>
+<body>
+  <div class="lbl">Status pills · ticket + event</div>
+  <div class="row">
+    <span class="pill s-paid"><span class="dot" style="background:var(--green-500)"></span>Paid</span>
+    <span class="pill s-pend"><span class="dot" style="background:var(--amber-500)"></span>Pending</span>
+    <span class="pill s-fail"><span class="dot" style="background:var(--red-500)"></span>Failed</span>
+    <span class="pill s-refu"><span class="dot" style="background:var(--sky-500)"></span>Refunded</span>
+    <span class="pill s-cncl"><span class="dot" style="background:var(--slate-400)"></span>Cancelled</span>
+    <span class="pill s-pub"><span class="dot" style="background:var(--blue-500)"></span>Published</span>
+  </div>
+  <div class="lbl">Category tags · neutral</div>
+  <div class="row">
+    <span class="pill s-cncl">Music</span>
+    <span class="pill s-cncl">Sports</span>
+    <span class="pill s-cncl">Conference</span>
+    <span class="pill s-cncl">Theatre</span>
+    <span class="pill s-cncl">Festival</span>
+    <span class="pill s-cncl">Workshop</span>
+  </div>
+</body></html>

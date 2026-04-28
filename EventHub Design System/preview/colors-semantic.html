@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Colors — Semantic</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:20px; background:#fff; }
+  .row { display:grid; grid-template-columns: repeat(4,1fr); gap:12px; }
+  .card { border:1px solid var(--border-1); border-radius:var(--radius-md); overflow:hidden; }
+  .chip { padding:14px; font-size:12px; font-weight:600; display:flex; justify-content:space-between; align-items:center; }
+  .chip .dot { width:8px; height:8px; border-radius:50%; }
+  .meta { display:flex; gap:6px; font-family:var(--font-mono); font-size:10px; padding:10px 14px; background:#fff; color:var(--fg-3); border-top:1px solid var(--border-1); }
+  .lbl { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-3); margin:0 0 10px; }
+</style></head>
+<body>
+  <div class="lbl">Semantic · status signals</div>
+  <div class="row">
+    <div class="card"><div class="chip" style="background:var(--status-success-bg);color:var(--status-success-fg);border-bottom:1px solid var(--status-success-bd)">Success · Paid<span class="dot" style="background:var(--green-500)"></span></div><div class="meta">#2f8a4f · bg #ecf6ef</div></div>
+    <div class="card"><div class="chip" style="background:var(--status-warning-bg);color:var(--status-warning-fg);border-bottom:1px solid var(--status-warning-bd)">Warning · Pending<span class="dot" style="background:var(--amber-500)"></span></div><div class="meta">#b5851a · bg #fbf3e4</div></div>
+    <div class="card"><div class="chip" style="background:var(--status-danger-bg);color:var(--status-danger-fg);border-bottom:1px solid var(--status-danger-bd)">Danger · Failed<span class="dot" style="background:var(--red-500)"></span></div><div class="meta">#b4322b · bg #fbecec</div></div>
+    <div class="card"><div class="chip" style="background:var(--status-info-bg);color:var(--status-info-fg);border-bottom:1px solid var(--status-info-bd)">Info · Refunded<span class="dot" style="background:var(--sky-500)"></span></div><div class="meta">#2a7bb8 · bg #e9f3fa</div></div>
+  </div>
+</body></html>

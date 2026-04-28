@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Type — Body</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:#fff; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap:24px; }
+  .spec { display:flex; flex-direction:column; gap:6px; }
+  .meta { font-family:var(--font-mono); font-size:10px; color:var(--fg-3); }
+  .lbl { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-3); margin:0 0 14px; }
+</style></head>
+<body>
+  <div class="lbl">Body + Meta</div>
+  <div class="row">
+    <div class="spec">
+      <div class="eh-body">Choose the ticket price and conditions that match your booking. Pricing updates in real time as capacity fills.</div>
+      <div class="meta">.eh-body · Inter 400 · 14 / 1.5</div>
+    </div>
+    <div class="spec">
+      <div class="eh-body-sm">Pick the address you want to use across the app.</div>
+      <div class="meta">.eh-body-sm · Inter 400 · 13 / 1.5</div>
+    </div>
+    <div class="spec">
+      <div class="eh-meta">Updated 4 min ago · auto-refresh every 5s</div>
+      <div class="meta">.eh-meta · Inter 400 · 11 / 1.5 · --fg-3</div>
+    </div>
+    <div class="spec">
+      <div class="eh-label">Order reference</div>
+      <div class="meta">.eh-label · Inter 600 · 11 / caps / 0.08em</div>
+    </div>
+  </div>
+</body></html>

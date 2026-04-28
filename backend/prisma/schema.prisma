@@ -1,0 +1,253 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ORGANIZER
+  ADMIN
+}
+
+enum EventCategory {
+  MUSIC
+  SPORTS
+  CONFERENCE
+  THEATRE
+  FESTIVAL
+  COMEDY
+  WORKSHOP
+  OTHER
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+  SOLD_OUT
+}
+
+enum InviteStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+enum TicketStatus {
+  PENDING
+  PAID
+  CANCELLED
+  FAILED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  INITIATED
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(USER)
+  companyName  String?
+  phone        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  events         Event[]        @relation("OrganizerEvents")
+  tickets        Ticket[]
+  locations      UserLocation[]
+  chatSessions   ChatSession[]
+  privateEvents  PrivateEvent[] @relation("HostedPrivateEvents")
+
+  @@index([role])
+}
+
+model Event {
+  id           String        @id @default(cuid())
+  organizerId  String
+  organizer    User          @relation("OrganizerEvents", fields: [organizerId], references: [id], onDelete: Cascade)
+  title        String
+  description  String
+  category     EventCategory
+  venue        String
+  addressLine  String?
+  city         String
+  state        String?
+  country      String        @default("IN")
+  latitude     Float?
+  longitude    Float?
+  startAt      DateTime
+  endAt        DateTime
+  priceCents   Int
+  currency     String        @default("INR")
+  capacity     Int
+  ticketsSold  Int           @default(0)
+  bannerUrl    String?
+  status       EventStatus   @default(DRAFT)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  tickets Ticket[]
+  images  EventImage[]
+  ticketTypes EventTicketType[]
+
+  @@index([city, startAt])
+  @@index([category, startAt])
+  @@index([status, startAt])
+  @@index([organizerId])
+}
+
+model EventImage {
+  id       String @id @default(cuid())
+  eventId  String
+  event    Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  url      String
+  position Int    @default(0)
+
+  @@index([eventId])
+}
+
+model Ticket {
+  id         String       @id @default(cuid())
+  orderRef   String       @unique
+  eventId    String
+  event      Event        @relation(fields: [eventId], references: [id])
+  ticketTypeId String?
+  ticketType EventTicketType? @relation(fields: [ticketTypeId], references: [id])
+  userId     String
+  user       User         @relation(fields: [userId], references: [id])
+  quantity   Int
+  totalCents Int
+  currency   String       @default("INR")
+  status     TicketStatus @default(PENDING)
+  paymentId  String?
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  payment Payment?
+
+  @@index([userId, createdAt])
+  @@index([eventId, status])
+  @@index([ticketTypeId])
+}
+
+model Payment {
+  id           String        @id @default(cuid())
+  ticketId     String        @unique
+  ticket       Ticket        @relation(fields: [ticketId], references: [id])
+  provider     String        @default("mock")
+  providerRef  String?
+  amountCents  Int
+  currency     String        @default("INR")
+  status       PaymentStatus @default(INITIATED)
+  rawResponse  Json?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model EventTicketType {
+  id          String   @id @default(cuid())
+  eventId      String
+  event        Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name         String
+  description  String?
+  priceCents   Int
+  position     Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tickets Ticket[]
+
+  @@index([eventId, position])
+}
+
+model ChatSession {
+  id        String        @id @default(cuid())
+  userId    String
+  title     String        @default("New chat")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages ChatMessage[]
+
+  @@index([userId, updatedAt])
+}
+
+model ChatMessage {
+  id        String      @id @default(cuid())
+  sessionId String
+  role      String
+  text      String      @db.Text
+  metadata  Json?
+  createdAt DateTime    @default(now())
+
+  session ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, createdAt])
+}
+
+model UserLocation {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label       String
+  addressLine String?
+  city        String?
+  state       String?
+  country     String   @default("IN")
+  latitude    Float
+  longitude   Float
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId, createdAt])
+}
+
+// ── Private Events ────────────────────────────────────────────────────────────
+// Invite-only events for any authenticated user (no ticketing / payment).
+
+model PrivateEvent {
+  id          String   @id @default(cuid())
+  hostId      String
+  host        User     @relation("HostedPrivateEvents", fields: [hostId], references: [id], onDelete: Cascade)
+  title       String
+  location    String
+  startAt     DateTime
+  endAt       DateTime?
+  imageUrl    String?
+  inviteCode  String   @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  invites PrivateEventInvite[]
+
+  @@index([hostId, createdAt])
+  @@index([inviteCode])
+}
+
+model PrivateEventInvite {
+  id          String       @id @default(cuid())
+  eventId     String
+  event       PrivateEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name        String?
+  email       String?
+  phone       String?
+  status      InviteStatus @default(PENDING)
+  createdAt   DateTime     @default(now())
+  respondedAt DateTime?
+
+  @@unique([eventId, email])
+  @@unique([eventId, phone])
+  @@index([eventId])
+}

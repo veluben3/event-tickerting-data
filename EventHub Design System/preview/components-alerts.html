@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Components — Alerts</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:20px; background:#fff; font-family:var(--font-sans); }
+  .stack { display:flex; flex-direction:column; gap:10px; }
+  .alert { display:flex; gap:12px; padding:12px 14px; border:1px solid; border-radius:var(--radius-md); font-size:13px; align-items:flex-start; }
+  .alert .ico { width:18px; height:18px; flex:0 0 18px; stroke-width:1.75; margin-top:1px; }
+  .alert strong { display:block; font-weight:600; margin-bottom:2px; }
+  .a-ok { background:var(--status-success-bg); color:var(--status-success-fg); border-color:var(--status-success-bd); }
+  .a-wn { background:var(--status-warning-bg); color:var(--status-warning-fg); border-color:var(--status-warning-bd); }
+  .a-er { background:var(--status-danger-bg); color:var(--status-danger-fg); border-color:var(--status-danger-bd); }
+  .a-in { background:var(--status-info-bg); color:var(--status-info-fg); border-color:var(--status-info-bd); }
+</style></head>
+<body>
+  <div class="stack">
+    <div class="alert a-ok"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Payment successful.</strong>Your ticket is confirmed. Check your email for the e-ticket.</div></div>
+    <div class="alert a-wn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 9v4M12 17h.01M10.3 3.86l-8.2 14.2A2 2 0 0 0 3.84 21h16.32a2 2 0 0 0 1.74-2.94l-8.2-14.2a2 2 0 0 0-3.4 0z"/></svg><div><strong>Processing payment…</strong>Our payment processor is confirming your order. This usually takes a few seconds.</div></div>
+    <div class="alert a-er"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg><div><strong>Payment failed.</strong>The gateway declined the transaction. Please try again.</div></div>
+    <div class="alert a-in"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><div><strong>Refund issued.</strong>The amount should appear on your statement within 3–5 business days.</div></div>
+  </div>
+</body></html>

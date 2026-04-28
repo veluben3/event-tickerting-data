@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Spacing — Radius & Elevation</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:var(--bg-app); }
+  .group { display:grid; grid-template-columns: repeat(6, 1fr); gap:14px; margin-bottom:18px; }
+  .box { background:var(--bg-surface); border:1px solid var(--border-1); height:72px; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:11px; color:var(--fg-2); }
+  .el { background:var(--bg-surface); height:72px; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:11px; color:var(--fg-2); border-radius:var(--radius-md); }
+  .lbl { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-3); margin:0 0 10px; }
+</style></head>
+<body>
+  <div class="lbl">Radius</div>
+  <div class="group">
+    <div class="box" style="border-radius:var(--radius-xs)">xs · 2</div>
+    <div class="box" style="border-radius:var(--radius-sm)">sm · 4</div>
+    <div class="box" style="border-radius:var(--radius-md)">md · 6</div>
+    <div class="box" style="border-radius:var(--radius-lg)">lg · 10</div>
+    <div class="box" style="border-radius:var(--radius-xl)">xl · 16</div>
+    <div class="box" style="border-radius:var(--radius-full)">full</div>
+  </div>
+  <div class="lbl">Elevation</div>
+  <div class="group" style="grid-template-columns: repeat(5, 1fr)">
+    <div class="el" style="box-shadow:var(--shadow-1);border:1px solid var(--border-1)">shadow-1</div>
+    <div class="el" style="box-shadow:var(--shadow-2)">shadow-2</div>
+    <div class="el" style="box-shadow:var(--shadow-3)">shadow-3</div>
+    <div class="el" style="box-shadow:var(--shadow-4)">shadow-4</div>
+    <div class="el" style="box-shadow:var(--shadow-focus);border:1px solid var(--blue-500)">focus ring</div>
+  </div>
+</body></html>

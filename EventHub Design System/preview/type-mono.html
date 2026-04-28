@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Type — Mono</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:#fff; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  thead th { text-align:left; background:var(--bg-subtle); color:var(--fg-3); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:10px 12px; border-bottom:1px solid var(--border-1); }
+  tbody td { padding:10px 12px; border-bottom:1px solid var(--border-1); color:var(--fg-2); }
+  .mono { font-family:var(--font-mono); font-variant-numeric:tabular-nums; color:var(--fg-1); }
+  .num { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; color:var(--fg-1); }
+  .lbl { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-3); margin:0 0 10px; }
+</style></head>
+<body>
+  <div class="lbl">Mono + Tabular · IBM Plex Mono for refs, tab-nums for currency</div>
+  <table>
+    <thead><tr><th>Order ref</th><th>Event</th><th>Qty</th><th style="text-align:right">Amount</th><th>Provider ref</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">EH-7F2A91</td><td>KKR vs RCB — Eden Gardens</td><td class="num">2</td><td class="num">₹ 4,800</td><td class="mono">pi_3Oq8kL2eZvKYlo2C1ABC</td></tr>
+      <tr><td class="mono">EH-7F2A8E</td><td>Fireside · Startup India</td><td class="num">1</td><td class="num">₹ 1,250</td><td class="mono">pi_3Oq8kL2eZvKYlo2C0XYZ</td></tr>
+      <tr><td class="mono">EH-7F2A82</td><td>Coldplay — Mumbai Night 2</td><td class="num">4</td><td class="num">₹ 38,000</td><td class="mono">pi_3Oq8kL2eZvKYlo2CQRS</td></tr>
+    </tbody>
+  </table>
+</body></html>

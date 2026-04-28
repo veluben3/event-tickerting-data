@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Colors — Applied</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:20px; background:var(--bg-app); }
+  .row { display:grid; grid-template-columns: repeat(5,1fr); gap:10px; }
+  .tok { border:1px solid var(--border-1); border-radius:var(--radius-md); background:var(--bg-surface); padding:12px; display:flex; flex-direction:column; gap:8px; min-height:96px; }
+  .tok .sw { width:100%; height:32px; border-radius:var(--radius-sm); border:1px solid var(--border-1); }
+  .tok .n { font-size:11px; font-weight:600; color:var(--fg-1); font-family:var(--font-mono); }
+  .tok .d { font-size:10px; color:var(--fg-3); }
+  .lbl { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-3); margin:0 0 10px; }
+</style></head>
+<body>
+  <div class="lbl">Semantic tokens · in use</div>
+  <div class="row">
+    <div class="tok"><div class="sw" style="background:var(--bg-app)"></div><span class="n">--bg-app</span><span class="d">Page body</span></div>
+    <div class="tok"><div class="sw" style="background:var(--bg-surface)"></div><span class="n">--bg-surface</span><span class="d">Cards, panels</span></div>
+    <div class="tok"><div class="sw" style="background:var(--bg-sunken)"></div><span class="n">--bg-sunken</span><span class="d">Toolbars, wells</span></div>
+    <div class="tok"><div class="sw" style="background:var(--bg-subtle)"></div><span class="n">--bg-subtle</span><span class="d">Table headers</span></div>
+    <div class="tok"><div class="sw" style="background:var(--bg-inverse)"></div><span class="n">--bg-inverse</span><span class="d">Dark chrome</span></div>
+    <div class="tok"><div class="sw" style="background:var(--primary)"></div><span class="n">--primary</span><span class="d">Actions, links</span></div>
+    <div class="tok"><div class="sw" style="background:var(--primary-tint)"></div><span class="n">--primary-tint</span><span class="d">Selected row</span></div>
+    <div class="tok"><div class="sw" style="background:var(--fg-1)"></div><span class="n">--fg-1</span><span class="d">Headings</span></div>
+    <div class="tok"><div class="sw" style="background:var(--fg-3)"></div><span class="n">--fg-3</span><span class="d">Meta, secondary</span></div>
+    <div class="tok"><div class="sw" style="background:var(--border-1)"></div><span class="n">--border-1</span><span class="d">Hairline</span></div>
+  </div>
+</body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Type — Display</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin:0; padding:24px; background:#fff; }
+  .row { display:flex; gap:24px; align-items:baseline; flex-wrap:wrap; }
+  .spec { display:flex; flex-direction:column; gap:6px; }
+  .meta { font-family:var(--font-mono); font-size:10px; color:var(--fg-3); }
+  .lbl { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--fg-3); margin:0 0 14px; }
+  .cond { font-family:var(--font-condensed); font-weight:200; font-size:56px; line-height:1.05; letter-spacing:-0.02em; color:var(--fg-1); font-stretch:75%; }
+</style></head>
+<body>
+  <div class="lbl">Display + Headings · Roboto (brand) + Roboto Condensed</div>
+  <div class="row">
+    <div class="spec">
+      <div class="cond">Tickets you actually show up for.</div>
+      <div class="meta">display · Roboto Condensed ExtraLight · 56 / 1.05 · -0.02em</div>
+    </div>
+  </div>
+  <div style="height:20px"></div>
+  <div class="row">
+    <div class="spec">
+      <div class="eh-h1">Organizer dashboard</div>
+      <div class="meta">.eh-h1 · Roboto 600 · 28 / 1.15</div>
+    </div>
+    <div class="spec">
+      <div class="eh-h2">Recent ticket sales</div>
+      <div class="meta">.eh-h2 · Roboto 600 · 22 / 1.3</div>
+    </div>
+    <div class="spec">
+      <div class="eh-h3">Ticket options</div>
+      <div class="meta">.eh-h3 · Roboto 600 · 18 / 1.3</div>
+    </div>
+  </div>
+</body></html>
